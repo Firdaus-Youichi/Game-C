@@ -1,4 +1,6 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std; 
 
 // Note: kembangkan simulasi pet, 
@@ -39,28 +41,49 @@ protected:
 
 class LightPet : public Pet {
 public:
-    LightPet(string name) : Pet(name, 20, 8, 4) {}
+    LightPet(string name) : Pet(name, 25, 8, 8) {}
 };
 
 class DarkPet : public Pet {
 public:
-    DarkPet(string name) : Pet(name, 25, 5, 4) {}
+    DarkPet(string name) : Pet(name, 25, 8, 8) {}
 };
 
 void battle(Pet& A, Pet& B) {
     int ronde = 1;
     while (A.isAlive() && B.isAlive()) {
         cout << "\nRonde " << ronde << endl;
-         int dmgA = 0;
-         int dmgB = 0;
+        int dmgA = 0;
+        int dmgB = 0;
+
+        int randomNum = (rand() % 4) + 1;
+
+        switch (randomNum) {
+            case 1:
+                A.attack(dmgA);
+                B.damaged(dmgA);
+                break;
+            case 2:
+                A.heal();
+                break;
+            case 3:
+                B.attack(dmgB);
+                A.damaged(dmgB);
+                break;
+            case 4:
+                B.heal();
+                break;
+        }
+
+        if (!B.isAlive() || !A.isAlive()) break;
         
-        A.attack(dmgA);
-        B.damaged(dmgA);
+        // A.attack(dmgA);
+        // B.damaged(dmgA);
 
-        if (!B.isAlive()) break;
+        // if (!B.isAlive()) break;
 
-        B.attack(dmgB);
-        A.damaged(dmgB);
+        // B.attack(dmgB);
+        // A.damaged(dmgB);
 
         ronde ++;
     }
@@ -74,13 +97,14 @@ void battle(Pet& A, Pet& B) {
 }
 
 int main() {
+    srand(time(0));
     LightPet petA("Agazela");
     DarkPet petB("Azartoth");
 
     battle(petA, petB);
 
-    petA.heal();
-    petB.heal();
+    // petA.heal();
+    // petB.heal();
     
     return 0;
 }
